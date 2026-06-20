@@ -80,11 +80,13 @@
         nav {
             background: var(--vermelho); display: flex; overflow-x: auto; padding: 12px;
             gap: 20px; position: sticky; top: 115px; z-index: 999;
+            scroll-behavior: smooth;
         }
         nav a { 
             color: white; text-decoration: none; font-weight: bold; text-transform: uppercase; 
             font-size: 13px; white-space: nowrap; padding: 6px 12px; border-radius: 20px;
             transition: all 0.3s ease;
+            flex-shrink: 0;
         }
         nav a.nav-active {
             background: var(--amarelo-copa);
@@ -98,7 +100,6 @@
         section { scroll-margin-top: 170px; }
         .titulo-secao { font-size: 20px; margin: 25px 0 15px; color: var(--vermelho); border-bottom: 3px solid var(--vermelho); padding-bottom: 5px; font-weight: bold; }
 
-        /* Barra de pesquisa - agora abaixo do nav */
         .search-container {
             margin: 15px 0 20px;
             position: relative;
@@ -143,7 +144,6 @@
         .search-clear:hover { background: #f0f0f0; }
         .search-clear.visible { display: block; }
 
-        /* Modal de resultados da pesquisa */
         .search-results-modal {
             position: fixed;
             top: 0;
@@ -470,7 +470,6 @@
         .mapa-container { width: 100%; overflow: hidden; border-radius: 15px; margin-bottom: 15px; min-height: 250px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; }
         .btn-rota { background: var(--azul-maps); color: white; padding: 14px; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; margin-bottom: 25px; }
 
-        /* Espaços para anunciantes (formato 16:5) */
         .espaco-anunciante {
             width: 100%;
             position: relative;
@@ -485,7 +484,7 @@
         .espaco-anunciante::before {
             content: "";
             display: block;
-            padding-bottom: 31.25%; /* 5/16 = 31.25% */
+            padding-bottom: 31.25%;
         }
         .espaco-anunciante .conteudo-anunciante {
             position: absolute;
@@ -541,7 +540,6 @@
         .bebida-radio-group { margin: 10px 0; }
         .bebida-radio-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
 
-        /* Para ocultar itens na pesquisa - não usado mais, mas mantido */
         .pizza-card.pesquisa-oculto,
         .bebida-card.pesquisa-oculto {
             display: none !important;
@@ -586,7 +584,6 @@
         <a href="#localizacao">📍 Localização</a>
     </nav>
 
-    <!-- Barra de pesquisa agora abaixo do nav -->
     <div class="container">
         <div class="search-container">
             <span class="search-icon">🔎</span>
@@ -611,7 +608,6 @@
         <section id="promocao"><div class="secao-promocao"><img src="https://i.ibb.co/PGm6t0ps/IMG-20260522-WA0014.jpg" alt="Promoção" class="img-promocao-pequena"><div class="promocao-info"><div class="badge-promocao-pequeno">🔥 OFERTA ESPECIAL 🔥</div><div class="titulo-promocao-pequeno">Compre 1 Pizza Grande (8 fatias)</div><div class="desc-promocao-pequena">Ganhe: <strong>Guaraná Mineiro 1,5L</strong> ou <strong>Borda Recheada Catupiry</strong>!</div><button class="btn-promocao-pequeno" onclick="abrirModalPromocao()">🎁 QUERO ESSA PROMOÇÃO</button></div></div></section>
         <section id="economicas"><div class="titulo-secao" style="color:var(--verde); border-color:var(--verde)">💰 PIZZAS ECONÔMICAS</div><div id="lista-pizzas-economicas"></div><button id="btn-mais-economicas" class="btn-ver-mais" onclick="mostrarMais('economicas')">Mostrar mais Econômicas</button></section>
 
-        <!-- Espaço para anunciante (16:5) acima de Pizzas Doces - link para WhatsApp -->
         <div class="espaco-anunciante">
             <div class="conteudo-anunciante">
                 <div class="icone">📢</div>
@@ -625,7 +621,6 @@
         
         <section id="bebidas"><div class="titulo-secao" style="color:#1565c0; border-color:#1565c0">🥤 BEBIDAS</div><div id="lista-bebidas"></div></section>
 
-        <!-- Espaço para anunciante (16:5) abaixo da seção Bebidas - link para WhatsApp -->
         <div class="espaco-anunciante">
             <div class="conteudo-anunciante">
                 <div class="icone">📢</div>
@@ -638,7 +633,6 @@
         <section id="localizacao"><div class="titulo-secao" style="color: var(--azul-maps); border-color: var(--azul-maps)">📍 NOSSA LOCALIZAÇÃO</div><div class="mapa-container" id="map-container"><div style="padding: 20px; text-align: center;">🗺️ Mapa será carregado aqui...</div></div><a href="https://maps.google.com/?q=Pizzaria+Brasiliana" target="_blank" class="btn-rota">🗺️ ABRIR ROTA NO GPS</a></section>
     </div>
 
-    <!-- Modal de resultados da pesquisa -->
     <div class="search-results-modal" id="search-results-modal" onclick="if(event.target == this) fecharModalPesquisa()">
         <div class="search-results-box">
             <div class="search-results-header">
@@ -651,7 +645,6 @@
                 </div>
             </div>
             <div class="search-results-list" id="search-results-list">
-                <!-- Preenchido via JS -->
             </div>
         </div>
     </div>
@@ -735,7 +728,6 @@
         
         let carrinho = [], pizzaSendoEditada = null, indexSendoEditado = null, modoMeioMeio = false, visibilidadeCategorias = { especiais: false, classicas: false, economicas: false }, valorFrete = 0, itemIndexParaEditar = null, promocaoPizzaSelecionada = null, promocaoBordaSelecionada = null, promocaoExtrasSelecionados = [];
 
-        // Funções principais
         function calcularFrete(){ valorFrete=parseFloat(document.getElementById('select-bairro').value)||0; atualizarTotalCarrinho(); }
         function atualizarTotalCarrinho(){ document.getElementById('carrinho-total').innerHTML=`R$ ${(carrinho.reduce((a,b)=>a+b.total,0)+valorFrete).toFixed(2)}`; }
 
@@ -882,7 +874,14 @@
         function abrirModalMeioMeio(){ abrirMeioMeioComSabores("01", "02"); }
         
         function fecharModal(){ let m=document.getElementById('pizza-modal'); m.classList.remove('active'); setTimeout(()=>m.style.display='none',400); }
-        function exibirModalFisico(){ let m=document.getElementById('pizza-modal'); m.style.display='flex'; setTimeout(()=>m.classList.add('active'),10); }
+        function exibirModalFisico(){ 
+            let m=document.getElementById('pizza-modal'); 
+            m.style.display='flex'; 
+            setTimeout(()=>m.classList.add('active'),10);
+            // Resetar scroll do modal para o topo
+            let scrollArea = m.querySelector('.modal-scroll-area');
+            if (scrollArea) scrollArea.scrollTop = 0;
+        }
         function atualizarSaborMeioMeio(){
             if(!modoMeioMeio) return;
             let id1=document.getElementById('select-sabor-1').value, id2=document.getElementById('select-sabor-2').value;
@@ -1015,14 +1014,28 @@
         function atualizarContagemRegressiva(){ let diff=DATA_COPA-new Date(); if(diff<=0){ document.getElementById('contagem-regressiva').innerHTML='🎉 A COPA COMEÇOU! 🎉'; return; } let d=Math.floor(diff/86400000), h=Math.floor((diff%86400000)/3600000), m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000); document.getElementById('contagem-regressiva').innerHTML=`⏳ ${d}d ${h}h ${m}m ${s}s`; }
         setInterval(atualizarContagemRegressiva,1000);
 
-        function highlightNavOnScroll(){
-            let sections=document.querySelectorAll('section[id]'), links=document.querySelectorAll('#main-nav a'), cur='';
-            sections.forEach(s=>{ if(window.scrollY>=s.offsetTop-200) cur=s.getAttribute('id'); });
-            links.forEach(l=>{ l.classList.remove('nav-active'); if(l.getAttribute('href')==='#'+cur) l.classList.add('nav-active'); });
+        // ============ NAVEGAÇÃO HORIZONTAL ATUALIZADA ============
+        function highlightNavOnScroll() {
+            let sections = document.querySelectorAll('section[id]');
+            let links = document.querySelectorAll('#main-nav a');
+            let cur = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 200) {
+                    cur = s.getAttribute('id');
+                }
+            });
+            links.forEach(l => {
+                l.classList.remove('nav-active');
+                if (l.getAttribute('href') === '#' + cur) {
+                    l.classList.add('nav-active');
+                    l.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            });
         }
-        window.addEventListener('scroll',highlightNavOnScroll);
-        window.addEventListener('load',highlightNavOnScroll);
-        document.querySelectorAll('#main-nav a').forEach(l=>l.addEventListener('click',()=>setTimeout(highlightNavOnScroll,500)));
+
+        window.addEventListener('scroll', highlightNavOnScroll);
+        window.addEventListener('load', highlightNavOnScroll);
+        document.querySelectorAll('#main-nav a').forEach(l => l.addEventListener('click', () => setTimeout(highlightNavOnScroll, 500)));
 
         function popularCombinacoes() {
             const combinacoes = [
@@ -1041,7 +1054,6 @@
             `).join('');
         }
 
-        // Lazy loading do mapa
         function initMapLazyLoad() {
             const mapContainer = document.getElementById('map-container');
             if (!mapContainer) return;
@@ -1056,7 +1068,7 @@
             observer.observe(mapContainer);
         }
 
-        // ============= NOVAS FUNÇÕES DE PESQUISA COM MODAL =============
+        // ============= PESQUISA COM MODAL =============
         function abrirModalPesquisa() {
             const termo = document.getElementById('search-input').value.trim().toLowerCase();
             const clearBtn = document.getElementById('search-clear');
@@ -1073,10 +1085,8 @@
             clearBtn.classList.add('visible');
             termDisplay.textContent = termo;
 
-            // Buscar resultados
             const resultados = [];
 
-            // Pizzas
             dadosPizzas.forEach(p => {
                 const texto = (p.nome + ' ' + p.desc).toLowerCase();
                 if (texto.includes(termo)) {
@@ -1091,7 +1101,6 @@
                 }
             });
 
-            // Bebidas
             listaBebidas.forEach(b => {
                 if (b.nome.toLowerCase().includes(termo)) {
                     resultados.push({
@@ -1103,7 +1112,6 @@
                 }
             });
 
-            // Montar HTML da lista
             let html = '';
             if (resultados.length === 0) {
                 html = `<div class="search-no-results">
@@ -1150,7 +1158,6 @@
         function fecharModalPesquisa() {
             const modal = document.getElementById('search-results-modal');
             modal.classList.remove('active');
-            // Não limpa o campo para não perder o que foi digitado
         }
 
         function limparPesquisa() {
@@ -1158,8 +1165,6 @@
             document.getElementById('search-clear').classList.remove('visible');
             fecharModalPesquisa();
         }
-
-        // =============================================================
 
         window.addEventListener('DOMContentLoaded',() => {
             window.addEventListener('load', () => {
